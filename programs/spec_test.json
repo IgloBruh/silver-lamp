@@ -1,0 +1,6 @@
+[
+  {"op": "load_const", "value": 720, "comment": "A=218, B=720"},
+  {"op": "read_mem", "address": 883, "comment": "A=137, B=883"},
+  {"op": "write_mem", "comment": "A=170"},
+  {"op": "popcnt", "address": 702, "comment": "A=199, B=702"}
+]
