@@ -1,14 +1,16 @@
 """Ассемблер УВМ (вариант 9).
 
-Этап 1: разбор программы на JSON-языке ассемблера и трансляция
-во внутреннее представление (список объектов Instruction).
+Разбирает программу на JSON-языке ассемблера, переводит её
+во внутреннее представление (список объектов Instruction),
+затем в машинный код и записывает его в двоичный файл.
 """
 
 import argparse
 import json
 import sys
-from dataclasses import dataclass
 
+from encoder import encode_program, format_machine_code, write_binary
+from instruction import Instruction
 from isa import COMMANDS, CommandSpec
 
 MIN_OPERAND = 0
@@ -20,25 +22,6 @@ EXIT_FAILURE = 1
 
 class AssemblerError(Exception):
     """Ошибка в тексте программы на языке ассемблера."""
-
-
-@dataclass(frozen=True)
-class Instruction:
-    """Команда во внутреннем представлении.
-
-    Атрибуты:
-        a: значение поля A (код операции).
-        b: значение поля B или None, если поля B у команды нет.
-    """
-
-    a: int
-    b: int | None = None
-
-    def format_fields(self) -> str:
-        """Вернуть поля команды в виде строки 'A=..., B=...'."""
-        if self.b is None:
-            return f"A={self.a}"
-        return f"A={self.a}, B={self.b}"
 
 
 def check_fields(spec: CommandSpec, command: dict, index: int) -> None:
@@ -123,7 +106,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("output", help="путь к двоичному файлу-результату")
     parser.add_argument(
         "-t", "--test", action="store_true",
-        help="режим тестирования: вывести внутреннее представление",
+        help="режим тестирования: вывести машинный код в байтах",
     )
     return parser
 
@@ -133,11 +116,14 @@ def main(argv: list[str] | None = None) -> int:
     args = build_arg_parser().parse_args(argv)
     try:
         instructions = load_program(args.source)
+        machine_code = encode_program(instructions)
+        write_binary(args.output, machine_code)
     except (AssemblerError, OSError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return EXIT_FAILURE
     if args.test:
-        print(format_program(instructions))
+        print(format_machine_code(machine_code))
+    print(f"Ассемблировано команд: {len(instructions)}")
     return EXIT_SUCCESS
 
 

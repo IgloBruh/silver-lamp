@@ -95,14 +95,6 @@ def test_invalid_program_rejected(source):
         parse_source(source)
 
 
-def test_main_test_mode_prints_fields(tmp_path, capsys):
-    """В режиме тестирования CLI печатает поля и значения команд."""
-    output = tmp_path / "out.bin"
-    exit_code = main([str(SPEC_PROGRAM), str(output), "--test"])
-    assert exit_code == EXIT_SUCCESS
-    assert capsys.readouterr().out.strip() == SPEC_FIELDS
-
-
 def test_main_reports_error(tmp_path, capsys):
     """CLI сообщает об ошибке и возвращает ненулевой код."""
     source = tmp_path / "bad.json"

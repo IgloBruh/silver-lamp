@@ -30,3 +30,7 @@ POPCNT = CommandSpec("popcnt", 199, 3, "address", 15)
 
 ALL_COMMANDS = (LOAD_CONST, READ_MEM, WRITE_MEM, POPCNT)
 COMMANDS = {spec.name: spec for spec in ALL_COMMANDS}
+OPCODES = {spec.opcode: spec for spec in ALL_COMMANDS}
+
+OPCODE_BITS = 8
+BYTE_ORDER = "little"
