@@ -1,0 +1,17 @@
+[
+  {"op": "load_const", "value": 0, "comment": "0 = 0b0 -> 0 единиц"},
+  {"op": "popcnt", "address": 300},
+  {"op": "load_const", "value": 1, "comment": "1 = 0b1 -> 1"},
+  {"op": "popcnt", "address": 301},
+  {"op": "load_const", "value": 7, "comment": "7 = 0b111 -> 3"},
+  {"op": "popcnt", "address": 302},
+  {"op": "load_const", "value": 720, "comment": "720 = 0b1011010000 -> 4"},
+  {"op": "popcnt", "address": 303},
+  {"op": "load_const", "value": 268435455, "comment": "2^28 - 1 -> 28"},
+  {"op": "popcnt", "address": 304},
+  {"op": "load_const", "value": 255, "comment": "mem[100] = 255"},
+  {"op": "load_const", "value": 100},
+  {"op": "write_mem"},
+  {"op": "read_mem", "address": 100, "comment": "255 = 0b11111111 -> 8"},
+  {"op": "popcnt", "address": 305}
+]

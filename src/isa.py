@@ -23,10 +23,14 @@ class CommandSpec:
     operand_bits: int = 0
 
 
-LOAD_CONST = CommandSpec("load_const", 218, 5, "value", 28)
-READ_MEM = CommandSpec("read_mem", 137, 3, "address", 15)
+CONST_BITS = 28
+ADDRESS_BITS = 15
+DATA_MEMORY_SIZE = 1 << ADDRESS_BITS
+
+LOAD_CONST = CommandSpec("load_const", 218, 5, "value", CONST_BITS)
+READ_MEM = CommandSpec("read_mem", 137, 3, "address", ADDRESS_BITS)
 WRITE_MEM = CommandSpec("write_mem", 170, 1)
-POPCNT = CommandSpec("popcnt", 199, 3, "address", 15)
+POPCNT = CommandSpec("popcnt", 199, 3, "address", ADDRESS_BITS)
 
 ALL_COMMANDS = (LOAD_CONST, READ_MEM, WRITE_MEM, POPCNT)
 COMMANDS = {spec.name: spec for spec in ALL_COMMANDS}
