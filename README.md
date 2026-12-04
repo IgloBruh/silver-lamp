@@ -263,4 +263,4 @@ address,value
 305,8
 ```
 
-На Linux и macOS вместо `run.bat` используется `./run.sh`.
+На Linux и macOS вместо `run.bat` используется `./run.sh`
